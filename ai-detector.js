@@ -14,7 +14,44 @@
 //
 // If the given sentence meets any of the rules above, return "AI", otherwise, return "Human".
 
+// My solution:
 function detectAI(text) {
+    const textArr = text.split(' ');
+    let dashTracker = 0;
+    let leftParenthesisTracker = 0;
+    let rightParenthesisTracker = 0;
+    let threeSevenLetterWordsTracker = 0;
 
-    return text;
+    textArr.filter((index) => {
+        if (index === '') {
+            return 'Human'
+        }
+
+        if (index === '-') {
+            dashTracker++;
+        }
+    })
+
+    textArr.forEach((word) => {
+        const wordArr = word.split('');
+
+        if (wordArr.length >= 7) {
+            threeSevenLetterWordsTracker++;
+        }
+
+        wordArr.forEach((char) => {
+            if (char === "(") {
+                leftParenthesisTracker++;
+            }
+            if (char === ")") {
+                rightParenthesisTracker++;
+            }
+        })
+    })
+
+    if (dashTracker >= 2 || threeSevenLetterWordsTracker >= 3 || leftParenthesisTracker >= 2 && rightParenthesisTracker >= 2) {
+        return 'AI'
+    } else {
+        return 'Human'
+    }
 }
