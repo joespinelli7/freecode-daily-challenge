@@ -18,38 +18,28 @@
 function detectAI(text) {
     const textArr = text.split(' ');
     let dashTracker = 0;
-    let leftParenthesisTracker = 0;
-    let rightParenthesisTracker = 0;
+    let parenthesisTracker = 0;
     let threeSevenLetterWordsTracker = 0;
 
-    textArr.filter((index) => {
-        if (index === '') {
+    textArr.forEach((ele) => {
+        if (ele === '') {
             return 'Human'
         }
 
-        if (index === '-') {
+        if (ele === '-') {
             dashTracker++;
         }
-    })
 
-    textArr.forEach((word) => {
-        const wordArr = word.split('');
-
-        if (wordArr.length >= 7) {
-            threeSevenLetterWordsTracker++;
+        if (ele.includes("(") && ele.includes(")")) {
+            parenthesisTracker++;
         }
 
-        wordArr.forEach((char) => {
-            if (char === "(") {
-                leftParenthesisTracker++;
-            }
-            if (char === ")") {
-                rightParenthesisTracker++;
-            }
-        })
+        if (ele.length >= 7) {
+            threeSevenLetterWordsTracker++;
+        }
     })
 
-    if (dashTracker >= 2 || threeSevenLetterWordsTracker >= 3 || leftParenthesisTracker >= 2 && rightParenthesisTracker >= 2) {
+    if (dashTracker >= 2 || threeSevenLetterWordsTracker >= 3 || parenthesisTracker >= 2) {
         return 'AI'
     } else {
         return 'Human'
