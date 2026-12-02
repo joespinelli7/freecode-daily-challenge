@@ -16,23 +16,13 @@
 
 // My solution:
 function detectAI(text) {
-    const textArr = text.split(' ');
+    const textArrEle = text.split(' ');
     let emptySpaceTracker = false;
-    let dashTracker = 0;
-    let parenthesisTracker = 0;
     let threeSevenLetterWordsTracker = 0;
 
-    textArr.forEach((ele) => {
+    textArrEle.forEach((ele) => {
         if (ele === '') {
             emptySpaceTracker = true;
-        }
-
-        if (ele === '-') {
-            dashTracker++;
-        }
-
-        if (ele.includes("(") && ele.includes(")")) {
-            parenthesisTracker++;
         }
 
         if (ele.length >= 7) {
@@ -40,7 +30,25 @@ function detectAI(text) {
         }
     })
 
-    if (!emptySpaceTracker || dashTracker >= 2 || threeSevenLetterWordsTracker >= 3 || parenthesisTracker >= 2) {
+    const textArrChar = text.split('');
+    let dashTracker = 0;
+    let parenthesisOpen = false;
+    let parenthesisTracker = 0;
+
+    dashTracker = textArrChar.filter(char => char === '-').length;
+
+    textArrChar.forEach((char) => {
+        if (char === "(") {
+            parenthesisOpen = true;
+        }
+
+        if (char === ")" && parenthesisOpen) {
+            parenthesisTracker++;
+            parenthesisOpen = false;
+        }
+    })
+
+    if (!emptySpaceTracker && threeSevenLetterWordsTracker >= 3 || dashTracker >= 2 || parenthesisTracker >= 2) {
         return 'AI'
     } else {
         return 'Human'
