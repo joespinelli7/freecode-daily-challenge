@@ -48,7 +48,7 @@ function detectAI(text) {
         }
     })
 
-    if (!emptySpaceTracker && threeSevenLetterWordsTracker >= 3 || dashTracker >= 2 || parenthesisTracker >= 2) {
+    if (threeSevenLetterWordsTracker >= 3 || dashTracker >= 2 || parenthesisTracker >= 2) {
         return 'AI'
     } else {
         return 'Human'
