@@ -10,7 +10,7 @@
 // My solution:
 function toSnake(camel) {
     let camelArr = camel.split('');
-    let spacesCheck = camelArr.filter(char => char === ' ').length;
+    let spacesCheck = camelArr.includes(' ');
 
     if (spacesCheck) {
         return 'Only input strings with no spaces!';
@@ -24,4 +24,21 @@ function toSnake(camel) {
     }
 
     return camelArr.join('');
+}
+
+// AI solution:
+// Change splice. Inserting _ shifts the letter you just lowercased one position to the right, so the next iteration checks that
+// letter again. Repeated insertions can make the loop take quadratic time because each insertion can shift the rest of the array.
+function toSnake(camel) {
+    let snake = '';
+
+    for (const char of camel) {
+        if (char.toUpperCase() === char) {
+            snake += '_' + char.toLowerCase();
+        } else {
+            snake += char;
+        }
+    }
+
+    return snake;
 }
