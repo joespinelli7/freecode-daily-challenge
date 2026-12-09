@@ -8,6 +8,7 @@
 //     If the input is 1, use "pound" instead of "pounds".
 //     If the converted value is 1, use "kilogram" instead of "kilograms".
 
+// My solution:
 function convertToKgs(lbs) {
     const oneLbInKg = 0.453592;
     let kgs = lbs * oneLbInKg;
