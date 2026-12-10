@@ -37,12 +37,29 @@ function convertToKgs(lbs) {
         decimalDigitsArr = decimalDigitsArr.map(ele => ele === 10 ? 0 : ele);
     }
 
-    let pounds;
-    lbs === 1 ? pounds = "pound" : pounds = "pounds";
+    if (decimalDigitsArr[0] === 0 && decimalDigitsArr[1] === 0) {
+        kgs = Math.round(kgs);
+    } else {
+        kgs = Math.trunc(kgs);
+    }
 
+    let pounds;
     let kilograms;
-    kgs ? kgs = Math.round(kgs).toString() + "." + decimalDigitsArr.join('') : kgs = "0.00";
+    lbs === 1 ? pounds = "pound" : pounds = "pounds";
+    lbs === 0 ? kgs = "0.00" : kgs = kgs + "." + decimalDigitsArr.join('');
     kgs === "1.00" ? kilograms = "kilogram" : kilograms = "kilograms";
 
     return `${lbs} ${pounds} equals ${kgs} ${kilograms}.`;
+}
+
+// AI Solution:
+// toFixed(2) replaces the manual rounding by returning 2 decimal places.
+function convertToKgs(lbs) {
+    const kilogramsPerPound = 0.453592;
+    const kgs = (lbs * kilogramsPerPound).toFixed(2);
+
+    const poundLabel = lbs === 1 ? 'pound' : 'pounds';
+    const kilogramLabel = kgs === '1.00' ? 'kilogram' : 'kilograms';
+
+    return `${lbs} ${poundLabel} equals ${kgs} ${kilogramLabel}.`;
 }
