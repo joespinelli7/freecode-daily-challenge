@@ -15,7 +15,7 @@ function titleCase(title) {
     titleArr.forEach(ele => {
         const lowerCaseEle = ele.toLowerCase()
         const wordArr = lowerCaseEle.split('');
-        // regex to test and if ele(char) is a letter (returns boolean)
+        // regex to test if ele (char) is a letter (returns boolean)
         // find method returns 1st element that matches condition given
         const firstLetter = wordArr.find(ele => /^[a-z]$/i.test(ele));
 
