@@ -23,12 +23,10 @@ function titleCase(title) {
             wordArr[wordArr.indexOf(firstLetter)] = firstLetter.toUpperCase();
         }
 
-        if (capArr.length === 0) {
-            capArr.push(...wordArr)
-        } else {
+        if (capArr.length > 0) {
             capArr.push(" ");
-            capArr.push(...wordArr);
         }
+        capArr.push(...wordArr);
     })
 
     return capArr.join('');
