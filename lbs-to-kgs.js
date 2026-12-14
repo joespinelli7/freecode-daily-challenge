@@ -9,6 +9,8 @@
 //     If the converted value is 1, use "kilogram" instead of "kilograms".
 
 // My solution:
+// Refactored to account for bug such as when given 2 pounds, the converted value is 0.907184. Math.round(kgs) gives 1, and your decimal
+// logic gives 91, so the two pieces produce 1.91 instead of 0.91.
 function convertToKgs(lbs) {
     const oneLbInKg = 0.453592;
     let kgs = lbs * oneLbInKg;

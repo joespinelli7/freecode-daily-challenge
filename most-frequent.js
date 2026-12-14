@@ -3,10 +3,12 @@
 // Given an array of elements, return the element that appears most frequently.
 //
 //     There will always be a single most frequent element.
-
+//
 // My solution:
 // Chose Map() over creating object for tracking each element because Map preserves the explicit data type of its keys (Strict Type Preservation)
 // whereas plain Object converts keys into strings (Implicit String Coercion).
+
+// My solution:
 function mostFrequent(arr) {
     const eleCounterMap = new Map();
 
