@@ -7,7 +7,7 @@
 //     Words are always separated by a single space.
 
 // My solution:
-// Considered edge case where are numbers or symbols before the first letter of the word.
+// Considered edge case where there are numbers or symbols before the first letter of the word.
 function titleCase(title) {
     let titleArr = title.split(' ');
 
