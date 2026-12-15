@@ -17,10 +17,10 @@ function titleCase(title) {
         const wordArr = lowerCaseEle.split('');
         // regex to test if ele (char) is a letter (returns boolean)
         // find method returns 1st element that matches condition given
-        const firstLetter = wordArr.find(ele => /^[a-z]$/i.test(ele));
+        const firstLetter = wordArr.findIndex(ele => /^[a-z]$/i.test(ele));
 
         if (firstLetter) {
-            wordArr[wordArr.indexOf(firstLetter)] = firstLetter.toUpperCase();
+            wordArr[firstLetter] = firstLetter.toUpperCase();
         }
 
         if (capArr.length > 0) {
@@ -30,4 +30,16 @@ function titleCase(title) {
     })
 
     return capArr.join('');
+}
+
+// AI solution:
+function titleCase(title) {
+    const words = title.split(' ');
+
+    // map creates a new array by calling a function on every element in an existing array without modifying the original
+    const capitalizedWords = words.map(word =>
+        word.toLowerCase().replace(/[a-z]/, letter => letter.toUpperCase())
+    );
+
+    return capitalizedWords.join(' ');
 }
