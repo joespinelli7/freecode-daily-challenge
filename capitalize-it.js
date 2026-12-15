@@ -17,11 +17,10 @@ function titleCase(title) {
         const wordArr = lowerCaseEle.split('');
         // regex to test if ele (char) is a letter (returns boolean)
         // find method returns 1st element that matches condition given
-        const firstLetter = wordArr.findIndex(ele => /^[a-z]$/i.test(ele));
+        // refactored to use findIndex instead of find to grab and reuse index for reassignment of value on line 23
+        const indexOfFirstLetter = wordArr.findIndex(ele => /^[a-z]$/i.test(ele));
 
-        if (firstLetter) {
-            wordArr[firstLetter] = firstLetter.toUpperCase();
-        }
+        wordArr[indexOfFirstLetter] = wordArr[indexOfFirstLetter].toUpperCase();
 
         if (capArr.length > 0) {
             capArr.push(" ");
