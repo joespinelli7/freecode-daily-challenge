@@ -14,6 +14,26 @@
 
 // My solution:
 function rockPaperScissors(player1, player2) {
+    let symbolObj = {
+        'Rock' : 0,
+        'Paper' : 0,
+        'Scissors' : 0,
+    }
 
-    return player1;
+    if (player1 === player2) {
+        return "Tie"
+    }
+
+    if (player1 == "Rock") {
+        symbolObj[player1] = 2;
+        player2 == "Scissors" ? symbolObj[player2] = 1 : symbolObj[player2] = 3;
+    } else if (player1 == "Paper") {
+        symbolObj[player1] = 2;
+        player2 == "Rock" ? symbolObj[player2] = 1 : symbolObj[player2] = 3;
+    } else {
+        symbolObj[player1] = 2;
+        player2 == "Paper" ? symbolObj[player2] = 1 : symbolObj[player2] = 3;
+    }
+
+    return symbolObj[player1] > symbolObj[player2] ? "Player 1 wins" : "Player 2 wins";
 }
